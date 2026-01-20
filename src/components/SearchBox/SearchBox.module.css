@@ -1,0 +1,9 @@
+.wrap {
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+}
+
+.input {
+  padding: 5px;
+}

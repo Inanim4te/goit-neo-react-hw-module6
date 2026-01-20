@@ -1,0 +1,19 @@
+.contact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 290px;
+  border: 1px solid black;
+  border-radius: 5px;
+  padding: 6px 10px;
+}
+
+.dataWrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.button {
+  padding: 5px;
+}
