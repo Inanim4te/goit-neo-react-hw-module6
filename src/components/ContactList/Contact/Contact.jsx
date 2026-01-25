@@ -1,7 +1,11 @@
+import { useDispatch } from "react-redux";
 import css from "./Contact.module.css";
 import { BsFillTelephoneFill, BsFillPersonFill } from "react-icons/bs";
+import { deleteContact } from "../../../redux/contactsSlice";
 
-export default function Contact({ name, number, id, deleteContact }) {
+export default function Contact({ name, number, id }) {
+  const dispatch = useDispatch();
+
   return (
     <div className={css.contact}>
       <div>
@@ -14,7 +18,10 @@ export default function Contact({ name, number, id, deleteContact }) {
           <p>{number}</p>
         </div>
       </div>
-      <button className={css.button} onClick={() => deleteContact(id)}>
+      <button
+        className={css.button}
+        onClick={() => dispatch(deleteContact(id))}
+      >
         Delete
       </button>
     </div>

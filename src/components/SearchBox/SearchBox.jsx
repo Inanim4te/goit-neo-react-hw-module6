@@ -1,8 +1,12 @@
 import { useId } from "react";
 import css from "./SearchBox.module.css";
+import { useDispatch, useSelector } from "react-redux";
+import { changeFilter, selectFilter } from "../../redux/filtersSlice";
 
-export default function SearchBox({ filter, setFilter }) {
+export default function SearchBox() {
   const boxId = useId();
+  const filter = useSelector(selectFilter);
+  const dispatch = useDispatch();
 
   return (
     <div className={css.wrap}>
@@ -12,7 +16,7 @@ export default function SearchBox({ filter, setFilter }) {
         id={boxId}
         type="text"
         value={filter}
-        onChange={(evt) => setFilter(evt.target.value)}
+        onChange={(evt) => dispatch(changeFilter(evt.target.value))}
       />
     </div>
   );

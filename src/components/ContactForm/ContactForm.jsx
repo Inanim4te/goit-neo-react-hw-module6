@@ -3,6 +3,8 @@ import css from "./ContactForm.module.css";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import { nanoid } from "nanoid";
 import * as Yup from "yup";
+import { useDispatch } from "react-redux";
+import { addContact } from "../../redux/contactsSlice";
 
 const formSchema = Yup.object().shape({
   name: Yup.string()
@@ -15,12 +17,13 @@ const formSchema = Yup.object().shape({
     .required("Required!"),
 });
 
-export default function ContactForm({ addContact }) {
+export default function ContactForm() {
   const nameFieldId = useId();
   const numFieldId = useId();
+  const dispatch = useDispatch();
 
   const handleSubmit = (values, actions) => {
-    addContact({ ...values, id: nanoid() });
+    dispatch(addContact({ ...values, id: nanoid() }));
     actions.resetForm();
   };
 
